@@ -68,10 +68,10 @@ def test_context_analyst_assets_gate_and_sensors():
         "context_analyst",
         "context_analyst_corpus",
         "analyst_orders",
-        "analyst_answer_receipt",
-        "analyst_accepted_answer",
+        "analyst_receipt",
+        "analyst_accepted",
     } <= keys
-    assert {"context_analyst_repo_head_sensor", "analyst_receipt_sensor"} <= {s.name for s in loaded.sensors}
+    assert {"context_analyst_repo_head_sensor", "analyst_checkpoint_sensor"} <= {s.name for s in loaded.sensors}
     graph = loaded.resolve_asset_graph()
     check_keys = {c.name for c in graph.asset_check_keys}
-    assert "answer_has_accepted_receipt" in check_keys
+    assert {"analyst_checkpoint_gate", "numbers_reproduce", "judge_claims_supported"} <= check_keys

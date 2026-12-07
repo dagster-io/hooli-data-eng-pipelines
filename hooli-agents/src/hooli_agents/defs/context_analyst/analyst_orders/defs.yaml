@@ -1,0 +1,28 @@
+type: dagster_community_components.SeedDataAssetComponent
+attributes:
+  asset_name: analyst_orders
+  group_name: context_analyst
+  description: Synthetic customer orders the context analyst queries (read-only). Built deterministically and only when missing, so every pod gets identical data.
+  kinds: [duckdb]
+  duckdb_path: /tmp/context_analyst/orders.duckdb
+  table_name: orders
+  row_count: 200
+  seed: 7
+  columns:
+  - name: order_id
+    rule: sequence
+  - name: customer_id
+    rule: range
+    min: 1
+    max: 40
+    format: "C{value:03d}"
+  - name: total
+    rule: range
+    min: 8
+    max: 480
+    value_type: float
+    round_digits: 2
+  extra_rows:
+  - {order_id: 201, customer_id: C017, total: 9800.0}
+  - {order_id: 202, customer_id: C031, total: 15250.5}
+  - {order_id: 203, customer_id: C004, total: -42.0}

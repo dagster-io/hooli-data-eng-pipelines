@@ -24,10 +24,10 @@ attributes:
     - A threshold or definition can be written in several files: the glossary, metric files (their filter or expression) and table notes. Change every one of them. Edit only files under context/ and evals/.
 
     Checkpoint (required before you reply with a business number):
-    1. Call get_checkpoint once to see what must be proven.
-    2. Call submit_answer_receipt with the evidence from run_metric: the metric name, definition_from, the context_sha as context_commit, the same group_by and filters, the answer you will give, and every number it cites. If no defined metric applies, leave metric empty and give no_definition_reason.
-    3. If it is rejected, read the feedback, fix exactly what it names and submit again. Never reply with a number that was rejected. If you cannot get it accepted, say what could not be verified instead of giving the number.
-    4. Reply only after it is accepted.
+    1. Call submit_artifact with the evidence from run_metric: the metric name, definition_from, the context_sha as context_commit, the same group_by and filters in group_by_filters, the answer you will give, and every number it cites. One receipt per metric: cite only that metric's numbers, and submit a separate receipt for each other metric you use. If no defined metric applies, leave metric empty and give no_definition_reason.
+    2. If it is rejected, read the feedback, fix exactly what it names and submit again. Never reply with a number that was rejected. If you cannot get it accepted, say what could not be verified instead of giving the number.
+    3. Reply only after it is accepted.
+    4. In the answer text write every number in plain digits, with no thousands separators or currency symbols (25050.50, not $25,050.50): the receipt check matches digits.
   model: gpt-4.1
   api_key_env_var: OPENAI_API_KEY
   max_iterations: 30
