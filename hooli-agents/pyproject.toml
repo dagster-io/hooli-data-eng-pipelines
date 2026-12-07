@@ -11,6 +11,9 @@ dependencies = [
     "litellm>=1.30.0",
     "requests",
     "slack-sdk",
+    "duckdb>=2.0.1",
+    "sqlglot>=30.38.0",
+    "s3fs>=2026.9.0",
 ]
 
 [project.optional-dependencies]

@@ -59,3 +59,19 @@ def test_every_asset_has_a_description():
     graph = loaded.resolve_asset_graph()
     missing = [k.to_user_string() for k in graph.get_all_asset_keys() if not (graph.get(k).description or "").strip()]
     assert missing == []
+
+
+def test_context_analyst_assets_gate_and_sensors():
+    loaded = defs() if callable(defs) else defs
+    keys = {k.to_user_string() for a in loaded.assets for k in a.keys}
+    assert {
+        "context_analyst",
+        "context_analyst_corpus",
+        "analyst_orders",
+        "analyst_answer_receipt",
+        "analyst_accepted_answer",
+    } <= keys
+    assert {"context_analyst_repo_head_sensor", "analyst_receipt_sensor"} <= {s.name for s in loaded.sensors}
+    graph = loaded.resolve_asset_graph()
+    check_keys = {c.name for c in graph.asset_check_keys}
+    assert "answer_has_accepted_receipt" in check_keys

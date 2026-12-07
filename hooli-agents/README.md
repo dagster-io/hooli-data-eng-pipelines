@@ -14,7 +14,7 @@ Each agent writes an outcome asset (`status`, `summary`, `filed`, `would_file`, 
 
 ## Layout
 
-There is no hand-written Python beyond `definitions.py`, which loads the defs folder. Everything is a component in YAML:
+There is no hand-written Python beyond `definitions.py`, which loads the defs folder, and the temporary `context_analyst/` package described below. Everything else is a component in YAML:
 
 - **Agents and tools** (`src/hooli_agents/defs/agents/*/defs.yaml`): the three agents, the Slack replies, the skill, and the tool servers (`repo_tools_gh`, `evidence_tools`, `discovery_tools`, `dagster_plus`).
 - **Sensors** (`defs/sensors/*/defs.yaml`): the failure, pull request, approval, ticket and weekly review sensors. `dg list components` shows the types.
@@ -59,3 +59,13 @@ uv run pytest tests
 `hooli_agents` is a location in `dagster_cloud.yaml` and in `.github/workflows/deploy-dagster-cloud.yml`, built and deployed like the other locations when `hooli-agents/**` changes.
 
 Run pods get 4G of memory and 1 CPU (`container_context` in `dagster_cloud.yaml`). A change to `dagster_cloud.yaml` redeploys this location, because the limits only apply when the location is redeployed.
+
+## Context analyst with answer receipts
+
+An analyst agent (`context_analyst`, group `context_analyst`) answers questions about a synthetic orders table from business definitions kept in a GitHub repo (`eric-thomas-dagster/context-repo-demo`, `context/`), and turns corrections into pull requests on that repo (branches start with `context/`, never merged by the agent).
+
+Before it replies with a business number it must submit an answer receipt: the metric, the definition file, the numbers and the context commit. Verifiers re-run the metric from the repo and reject wrong, invented or stale answers. Each submission is recorded in a ledger and becomes a partition of `analyst_answer_receipt` (one blocking check per verifier); `analyst_accepted_answer` builds only from accepted ones. A blocking check on `context_analyst` fails when an answer used data but no receipt was accepted. `analyst_answer_receipt` depends on `context_analyst_corpus`, so a merged context change marks earlier receipts stale.
+
+`src/hooli_agents/context_analyst/` is hand-written Python that stands in for components not shipped yet (context-aware SQL tools, checkpoints, `code_version` on agents). Replace it with the components when they exist.
+
+Settings: `RECEIPT_LEDGER` (default `s3://hooli-demo/answer-receipts`, needs write access for the agent's AWS role), `AWS_REGION`, `CONTEXT_GITHUB_TOKEN` (read and open pull requests on the context repo), `CONTEXT_GITHUB_USER` (login for the corpus, not secret), `OPENAI_API_KEY`. The sensors `context_analyst_repo_head_sensor` and `analyst_receipt_sensor` are stopped by default.
