@@ -2,9 +2,9 @@ type: dagster_community_components.CheckpointComponent
 attributes:
   asset_name: analyst
   group_name: context_analyst
-  description: Answer receipts for the context analyst and the Slack router. Each business number is re-verified against the live context, and a reply without an accepted receipt fails its check.
+  description: Answer artifacts for the Slack assistant. Each business number is re-verified against the live context, and a reply without an accepted receipt fails its check.
   upstream_asset_key: context_analyst_corpus
-  gated_asset_keys: [context_analyst, slack_router]
+  gated_asset_keys: [slack_assistant]
   gated_tool_patterns: [run_query, run_metric]
   ledger: s3://hooli-demo/answer-receipts
   ledger_options:

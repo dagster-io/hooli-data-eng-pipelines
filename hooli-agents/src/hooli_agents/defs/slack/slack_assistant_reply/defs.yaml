@@ -1,9 +1,9 @@
 type: dagster_community_components.SlackReplyComponent
 attributes:
-  asset_name: slack_router_reply
-  upstream_asset_key: slack_router
-  group_name: slack_router
-  description: Posts the router's answer in the Slack thread that asked, with any chart or file it made, and a short error note if the run fails.
+  asset_name: slack_assistant_reply
+  upstream_asset_key: slack_assistant
+  group_name: slack_assistant
+  description: Posts the Slack assistant's answer in the Slack thread that asked, with any chart or file it made, and a short error note if the run fails.
   slack_bot_token_env_var: SLACK_BOT_TOKEN
   monitor_failures: true
   update_reaction_on_completion: true

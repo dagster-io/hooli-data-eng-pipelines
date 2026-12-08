@@ -1,8 +1,8 @@
 type: dagster_community_components.LiteLLMAgentComponent
 attributes:
-  asset_name: slack_router
-  group_name: slack_router
-  description: One entry point for questions asked in Slack. It reads the thread, routes the question to the right specialist role (Dagster+ platform, business data, Dagster how-to, or a context correction), and replies. Business numbers need an accepted answer receipt.
+  asset_name: slack_assistant
+  group_name: slack_assistant
+  description: Answers questions asked in Slack. It reads the thread, picks the right kind of question (Dagster+ platform, business data, Dagster how-to, or a context correction), and replies. Business numbers need an accepted answer receipt.
   prompt: 'Someone asked a question in Slack (requested by {tag.slack/user}). Call get_thread first to read the conversation, then answer the most recent message in it. Earlier messages are context.'
   system_prompt: |-
     You are Hooli's assistant in Slack. People ask you anything about the business, the Dagster+ platform, or how to do something in Dagster. Read the thread, decide which kind of question it is, and use only the tools for that kind. Say in your first sentence which kind of question you treated it as, in a few words (for example "Treating this as a data question.").

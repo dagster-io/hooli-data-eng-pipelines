@@ -61,11 +61,10 @@ def test_every_asset_has_a_description():
     assert missing == []
 
 
-def test_context_analyst_assets_gate_and_sensors():
+def test_checkpoint_assets_gate_and_sensors():
     loaded = defs() if callable(defs) else defs
     keys = {k.to_user_string() for a in loaded.assets for k in a.keys}
     assert {
-        "context_analyst",
         "context_analyst_corpus",
         "analyst_artifact",
         "analyst_accepted",
