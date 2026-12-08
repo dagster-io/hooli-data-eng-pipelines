@@ -6,7 +6,6 @@ attributes:
   kinds: [duckdb]
   duckdb_path: /opt/dagster/warehouse/warehouse.duckdb
   table_name: refunds
-  deps: [analyst_order_items]
   row_count: 1100
   seed: 61
   columns:

@@ -6,7 +6,6 @@ attributes:
   kinds: [duckdb]
   duckdb_path: /opt/dagster/warehouse/warehouse.duckdb
   table_name: subscriptions
-  deps: [analyst_refunds]
   row_count: 900
   seed: 71
   columns:

@@ -1,18 +1,25 @@
-"""Build the analyst's synthetic DuckDB warehouse into the image so every pod has the same file."""
-import os
+"""Build the analyst's synthetic DuckDB warehouse into the image.
 
-# Definitions load with real secrets at runtime; the build only needs the seed assets.
-for name in ("ENG_GITHUB_TOKEN", "ENG_REVIEWER_GITHUB_TOKEN", "SLACK_BOT_TOKEN", "ENG_DAGSTER_API_TOKEN"):
-    os.environ.setdefault(name, "build-placeholder")
+The agents treat this file as an external database. Pods do not share /tmp, and the data is
+deterministic, so it is built once at image build from the specs in warehouse/.
+"""
+from pathlib import Path
 
-import dagster as dg  # noqa: E402
-from hooli_agents.definitions import defs  # noqa: E402
+import dagster as dg
+import yaml
+from dagster_community_components import SeedDataAssetComponent
 
-loaded = defs() if callable(defs) else defs
-SEED_KEYS = {
-    "analyst_customers", "analyst_products", "analyst_marketing_spend", "analyst_orders",
-    "analyst_order_items", "analyst_refunds", "analyst_subscriptions", "analyst_support_tickets",
-}
-seed_assets = [a for a in loaded.assets if any(k.to_user_string() in SEED_KEYS for k in a.keys)]
-result = dg.materialize(seed_assets)
-assert result.success, "warehouse seed failed"
+# One table per spec, written one at a time to the same file.
+ORDER = [
+    "customers", "products", "marketing_spend", "orders",
+    "order_items", "refunds", "subscriptions", "support_tickets",
+]
+SPEC_DIR = Path(__file__).resolve().parent.parent / "warehouse"
+
+for name in ORDER:
+    attributes = yaml.safe_load((SPEC_DIR / f"{name}.yaml").read_text())["attributes"]
+    component = SeedDataAssetComponent(**attributes)
+    defs = component.build_defs(dg.ComponentTree.for_test().load_context)
+    result = dg.materialize(list(defs.assets))
+    assert result.success, f"seed failed for {name}"
+    print("built", name)

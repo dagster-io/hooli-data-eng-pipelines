@@ -6,7 +6,6 @@ attributes:
   kinds: [duckdb]
   duckdb_path: /opt/dagster/warehouse/warehouse.duckdb
   table_name: support_tickets
-  deps: [analyst_subscriptions]
   row_count: 4000
   seed: 81
   columns:

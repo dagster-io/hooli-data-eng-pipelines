@@ -67,9 +67,6 @@ def test_context_analyst_assets_gate_and_sensors():
     assert {
         "context_analyst",
         "context_analyst_corpus",
-        "analyst_orders",
-        "analyst_customers",
-        "analyst_support_tickets",
         "analyst_artifact",
         "analyst_accepted",
     } <= keys
@@ -79,18 +76,17 @@ def test_context_analyst_assets_gate_and_sensors():
     assert {"analyst_checkpoint_gate", "numbers_reproduce", "judge_claims_supported"} <= check_keys
 
 
-def test_analyst_warehouse_seed_is_one_serial_chain():
+def test_warehouse_is_an_external_database_not_assets():
     loaded = defs() if callable(defs) else defs
-    graph = loaded.resolve_asset_graph()
-    chain = [
-        "analyst_customers",
-        "analyst_products",
-        "analyst_marketing_spend",
-        "analyst_orders",
-        "analyst_order_items",
-        "analyst_refunds",
-        "analyst_subscriptions",
-        "analyst_support_tickets",
-    ]
-    for earlier, later in zip(chain, chain[1:]):
-        assert dg.AssetKey(earlier) in graph.get(dg.AssetKey(later)).parent_keys
+    keys = {k.to_user_string() for a in loaded.assets for k in a.keys}
+    assert not {k for k in keys if k.startswith("analyst_") and k not in {"analyst_artifact", "analyst_accepted"}}
+
+
+def test_warehouse_specs_match_the_build_order():
+    from pathlib import Path
+
+    specs = {p.stem for p in (Path(__file__).resolve().parent.parent / "warehouse").glob("*.yaml")}
+    assert specs == {
+        "customers", "products", "marketing_spend", "orders",
+        "order_items", "refunds", "subscriptions", "support_tickets",
+    }

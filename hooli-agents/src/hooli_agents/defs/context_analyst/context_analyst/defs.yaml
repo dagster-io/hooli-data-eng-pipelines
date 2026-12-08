@@ -33,7 +33,6 @@ attributes:
   max_tokens: 4000
   deps:
   - context_analyst_corpus
-  - analyst_support_tickets
   mcp_servers:
   - server_resource_key: context_analyst_sql_tools
   - server_resource_key: context_analyst_pr_mcp

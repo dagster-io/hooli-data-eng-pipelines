@@ -6,7 +6,6 @@ attributes:
   kinds: [duckdb]
   duckdb_path: /opt/dagster/warehouse/warehouse.duckdb
   table_name: products
-  deps: [analyst_customers]
   rows:
   - {product_id: P001, product_name: "Platform seat - Starter", category: seats, list_price: 49.0, is_active: true}
   - {product_id: P002, product_name: "Platform seat - Team", category: seats, list_price: 99.0, is_active: true}
