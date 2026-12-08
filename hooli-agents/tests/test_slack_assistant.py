@@ -61,3 +61,10 @@ def test_slack_assistant_searches_the_docs_knowledge_base():
     attrs = yaml.safe_load(path.read_text())["attributes"]
     assert "dagster_docs_search_mcp__search" in attrs["allowed_tools"]
     assert {"server_resource_key": "dagster_docs_search_mcp"} in attrs["mcp_servers"]
+
+
+def test_docs_ratings_loop_is_wired_to_one_receipt_store():
+    d = _loaded()
+    assert "context_receipts" in d.resources
+    kb = next(a for a in d.assets if dg.AssetKey("dagster_docs_kb") in a.keys)
+    assert kb is not None

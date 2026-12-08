@@ -10,3 +10,12 @@ attributes:
     embed_provider: openai
     embed_model: text-embedding-3-small
   max_results: 10
+  receipts_sql_connection:
+    kind: snowflake
+    account_env_var: SNOWFLAKE_ACCOUNT
+    user_env_var: SNOWFLAKE_USER
+    private_key_env_var: SNOWFLAKE_KEY
+    role: TESTDB_WRITER
+    warehouse: TINY_WAREHOUSE
+    database: TESTDB
+  receipts_sql_schema: TESTDB.CONTEXT_RECEIPTS

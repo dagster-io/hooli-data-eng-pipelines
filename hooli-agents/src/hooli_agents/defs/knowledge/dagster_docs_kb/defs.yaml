@@ -7,6 +7,12 @@ attributes:
   id_column: doc_id
   text_column: content
   metadata_columns: [url, title]
+  receipts:
+    resource_key: context_receipts
+    window_days: 30
+    min_retrievals: 5
+    min_outcomes: 3
+    quarantine: {mean_outcome_below: -0.3, mode: flag}
   steps:
     - id: chunks
       op: chunk

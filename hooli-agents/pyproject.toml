@@ -23,6 +23,8 @@ dependencies = [
     "dlt>=1.33.0",
     "beautifulsoup4>=4.15.0",
     "tabulate>=0.10.0",
+    "snowflake-connector-python>=3.12",
+    "snowflake-sqlalchemy>=1.7",
 ]
 
 [project.optional-dependencies]

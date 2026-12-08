@@ -11,3 +11,14 @@ attributes:
   error_message_template: "⚠️ I couldn't give a verified answer to this, so I didn't post one. Details: {error}"
   webserver_base_url: https://hooli.dagster.cloud/data-eng-prod
   report_files_dir: /tmp/hooli_slack_reports
+  watch_reactions: true
+  resolve_rater_email: false
+  receipts_sql_connection:
+    kind: snowflake
+    account_env_var: SNOWFLAKE_ACCOUNT
+    user_env_var: SNOWFLAKE_USER
+    private_key_env_var: SNOWFLAKE_KEY
+    role: TESTDB_WRITER
+    warehouse: TINY_WAREHOUSE
+    database: TESTDB
+  receipts_sql_schema: TESTDB.CONTEXT_RECEIPTS

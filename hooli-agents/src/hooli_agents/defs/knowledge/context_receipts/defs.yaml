@@ -1,0 +1,13 @@
+type: dagster_community_components.ContextReceiptStoreComponent
+attributes:
+  resource_key: context_receipts
+  backend: sql
+  sql_connection:
+    kind: snowflake
+    account_env_var: SNOWFLAKE_ACCOUNT
+    user_env_var: SNOWFLAKE_USER
+    private_key_env_var: SNOWFLAKE_KEY
+    role: TESTDB_WRITER
+    warehouse: TINY_WAREHOUSE
+    database: TESTDB
+  sql_schema: TESTDB.CONTEXT_RECEIPTS
