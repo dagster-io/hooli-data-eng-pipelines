@@ -1,0 +1,35 @@
+type: dagster_community_components.CheckpointComponent
+attributes:
+  asset_name: slack_analyst
+  group_name: slack_router
+  description: Answer receipts for business numbers given in Slack. Each number is re-verified against the live context, and a Slack answer without an accepted receipt fails its check.
+  upstream_asset_key: context_analyst_corpus
+  gated_asset_key: slack_router
+  gated_tool_patterns: [run_query, run_metric]
+  ledger: s3://hooli-demo/answer-receipts-slack
+  ledger_options:
+    region_name: us-west-2
+  # Keep in step with analyst_checkpoint: a metric added to the context repo is registered in both.
+  metric_definitions:
+    revenue: metrics/revenue.yaml
+    enterprise_revenue: metrics/enterprise_revenue.yaml
+    average_order_value: metrics/average_order_value.yaml
+    repeat_customers: metrics/repeat_customers.yaml
+  context_sha_source:
+    kind: command
+    command:
+    - sh
+    - -c
+    - 'curl -fsS -H "Authorization: Bearer $CONTEXT_GITHUB_TOKEN" -H "Accept: application/vnd.github.sha" https://api.github.com/repos/eric-thomas-dagster/context-repo-demo/commits/main'
+  judge_verifiers:
+  - name: judge_definition_cited
+    criterion: The answer says which metric or definition it used and where it came from.
+    minimum_score: 0.7
+    model: gpt-4.1
+    api_key_env_var: OPENAI_API_KEY
+  - name: judge_claims_supported
+    criterion: Every statement in the answer is supported by the cited numbers and the definition. It claims nothing about regions, periods or trends that the evidence does not show.
+    minimum_score: 0.7
+    model: gpt-4.1
+    api_key_env_var: OPENAI_API_KEY
+  mcp_server_resource_key: slack_checkpoint_tools
