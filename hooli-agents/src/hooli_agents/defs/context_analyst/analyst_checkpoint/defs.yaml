@@ -25,7 +25,7 @@ attributes:
     context_ref: hooli-warehouse
     context_path: context
     context_github_token_env_var: CONTEXT_GITHUB_TOKEN
-    duckdb_path: /tmp/context_analyst/warehouse.duckdb
+    duckdb_path: /opt/dagster/warehouse/warehouse.duckdb
   judge_verifiers:
   - name: judge_definition_cited
     criterion: The answer says which metric or definition it used and where it came from.

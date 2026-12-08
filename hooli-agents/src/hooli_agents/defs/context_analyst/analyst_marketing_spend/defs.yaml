@@ -4,7 +4,7 @@ attributes:
   group_name: context_analyst
   description: Synthetic monthly marketing spend by paid channel, 2024-2025 (120 rows). Synthetic, deterministic and built only when missing; assets are chained so only one writes the shared DuckDB file at a time.
   kinds: [duckdb]
-  duckdb_path: /tmp/context_analyst/warehouse.duckdb
+  duckdb_path: /opt/dagster/warehouse/warehouse.duckdb
   table_name: marketing_spend
   deps: [analyst_products]
   row_count: 120

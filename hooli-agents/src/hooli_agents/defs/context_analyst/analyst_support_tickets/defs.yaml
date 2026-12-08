@@ -4,7 +4,7 @@ attributes:
   group_name: context_analyst
   description: Synthetic support tickets (4,000). Synthetic, deterministic and built only when missing; assets are chained so only one writes the shared DuckDB file at a time.
   kinds: [duckdb]
-  duckdb_path: /tmp/context_analyst/warehouse.duckdb
+  duckdb_path: /opt/dagster/warehouse/warehouse.duckdb
   table_name: support_tickets
   deps: [analyst_subscriptions]
   row_count: 4000
