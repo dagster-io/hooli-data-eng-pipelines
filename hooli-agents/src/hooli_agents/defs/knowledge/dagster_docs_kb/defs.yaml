@@ -1,0 +1,35 @@
+type: dagster_community_components.ContextEngineeringPipelineComponent
+attributes:
+  asset_name: dagster_docs_kb
+  group_name: knowledge
+  description: Dagster documentation split into chunks, embedded and stored in LanceDB on S3 so the assistant can search it.
+  upstream_asset_key: dagster_docs_pages
+  id_column: doc_id
+  text_column: content
+  metadata_columns: [url, title]
+  steps:
+    - id: chunks
+      op: chunk
+      strategy: recursive
+      chunk_size: 500
+      chunk_overlap: 50
+      preserve_sentences: true
+      chunk_id_mode: content
+    - id: filtered
+      op: filter
+      min_chars: 40
+    - id: deduped
+      op: dedupe
+      mode: normalized
+    # No reuse_from: it writes a variable-length vector column that LanceDB cannot search.
+    - id: embedded
+      op: embed
+      provider: openai
+      model: text-embedding-3-small
+      api_key_env_var: OPENAI_API_KEY
+    - id: indexed
+      op: write_vector_store
+      provider: lancedb
+      connection_string: "{{ env('DOCS_KB_URI', 's3://hooli-demo/knowledge') }}"
+      collection_name: dagster_docs
+      sync_mode: replace_sources

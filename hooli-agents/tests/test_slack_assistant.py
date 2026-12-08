@@ -44,3 +44,20 @@ def test_slack_assistant_is_read_only_on_the_platform():
     platform = [t for t in allowed if t.startswith("dagster_plus__")]
     assert platform
     assert all(t.startswith(("dagster_plus__list_", "dagster_plus__get_")) for t in platform)
+
+
+def test_slack_assistant_searches_the_docs_knowledge_base():
+    from pathlib import Path
+
+    import yaml
+
+    loaded = _loaded()
+    graph = loaded.resolve_asset_graph()
+    assistant_parents = {k.to_user_string() for k in graph.get(dg.AssetKey("slack_assistant")).parent_keys}
+    assert {"context_analyst_corpus", "dagster_docs_kb"} <= assistant_parents
+    assert dg.AssetKey("dagster_docs_pages") in graph.get(dg.AssetKey("dagster_docs_kb")).parent_keys
+
+    path = Path(__file__).parent.parent / "src/hooli_agents/defs/slack/slack_assistant/defs.yaml"
+    attrs = yaml.safe_load(path.read_text())["attributes"]
+    assert "dagster_docs_search_mcp__search" in attrs["allowed_tools"]
+    assert {"server_resource_key": "dagster_docs_search_mcp"} in attrs["mcp_servers"]

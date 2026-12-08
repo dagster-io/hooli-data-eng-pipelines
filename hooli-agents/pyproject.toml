@@ -18,6 +18,11 @@ dependencies = [
     "reportlab",
     "python-docx",
     "openpyxl",
+    "lancedb>=0.42.1",
+    "pyarrow>=26.0.1",
+    "dlt>=1.33.0",
+    "beautifulsoup4>=4.15.0",
+    "tabulate>=0.10.0",
 ]
 
 [project.optional-dependencies]
