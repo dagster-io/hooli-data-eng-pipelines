@@ -3,7 +3,7 @@ attributes:
   resource_key: dagster_plus
   name: dagster_plus
   type: http
-  url: '{{ env.DAGSTER_PLUS_MCP_URL }}'
+  url: '{{ env.DAGSTER_PLUS_MCP_URL | default("https://mcp.agent.dagster.cloud/mcp", true) }}'
   headers_env:
     Authorization: DAGSTER_PLUS_BEARER
     Dagster-Cloud-Organization: DAGSTER_PLUS_ORG
