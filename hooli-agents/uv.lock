@@ -575,15 +575,15 @@ wheels = [
 
 [[package]]
 name = "dagster-community-components"
-version = "0.10.209"
+version = "0.10.210"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dagster" },
     { name = "pandas" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d5/66/53ed17940d0b73498332ed3f0b54fb2c1da809f2a862c496e40c794b0cbc/dagster_community_components-0.10.209.tar.gz", hash = "sha256:1fda4b119f055406b7fcd27a588d2a7bac4750ab7916eaf1596152a36e73cb84", size = 20581680, upload-time = "2026-12-08T01:55:02.527Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c4/00/5d5453821b42fa9585395607872dfb3c7859a76aecdbf901637502974904/dagster_community_components-0.10.210.tar.gz", hash = "sha256:224352361b2506ee299feb7e2086d10a1a6542cc06f730b1bdeb90656a90b0b9", size = 20642870, upload-time = "2026-12-08T03:48:22.694Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/55/c7/2ab1c1f8671fe7184ffc6ccb17d47905d04f511b77cec81ecf6b1241a4a5/dagster_community_components-0.10.209-py3-none-any.whl", hash = "sha256:980ff52394a0beaaf33c00d297d6abf2dab2849ca1873a4b3e8231780368d45f", size = 29358692, upload-time = "2026-12-08T01:54:58.276Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/6e/ff34f08276177786f1b4ca8f590d18b2ab1865cb5487708172fe49975182/dagster_community_components-0.10.210-py3-none-any.whl", hash = "sha256:4493529eab2145a6e53c2c793214ae0730f1dbfb114db6091a77d7f7a2cbbd5a", size = 29433795, upload-time = "2026-12-08T03:48:18.499Z" },
 ]
 
 [[package]]

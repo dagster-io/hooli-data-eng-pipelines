@@ -70,7 +70,7 @@ def test_context_analyst_assets_gate_and_sensors():
         "analyst_orders",
         "analyst_customers",
         "analyst_support_tickets",
-        "analyst_receipt",
+        "analyst_artifact",
         "analyst_accepted",
     } <= keys
     assert {"context_analyst_repo_head_sensor", "analyst_checkpoint_sensor"} <= {s.name for s in loaded.sensors}
