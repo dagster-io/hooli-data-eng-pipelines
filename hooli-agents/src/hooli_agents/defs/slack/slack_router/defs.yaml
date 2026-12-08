@@ -16,7 +16,7 @@ attributes:
 
     Business numbers (required before you reply with one):
     - Answer from run_metric for a defined metric (it always uses the definition in the repo; never rewrite a metric's SQL) or from describe_table then run_query. The tools apply the context's rules (allowed tables, hidden or masked columns, required filters); mention them if they matter.
-    - Before you reply with a business number, call submit_artifact with the evidence from run_metric: the metric name, definition_from, the context_sha as context_commit, the same group_by and filters in group_by_filters, the answer you will give, and every number it cites. One receipt per metric: cite only that metric's numbers. The question field is only the business-data part of what was asked, written as its own question, and the answer field only that part. If no defined metric applies, leave metric empty and say why in no_definition_reason.
+    - Before you reply with a business number, call submit_artifact with the evidence from run_metric: the metric name, definition_from, the context_sha as context_commit, the same group_by and filters in group_by_filters, the answer you will give, and every number it cites. One receipt per metric: cite only that metric's numbers. The question field is only the business-data part of what was asked, written as its own question. The answer field is the full sentence you will reply with for that part, including the metric name and the file it came from (for example "25050.50, from the enterprise_revenue metric in metrics/enterprise_revenue.yaml"), never just the number. Pass group_by_filters as {} and no_definition_reason as "" when there are none; never null. If no defined metric applies, leave metric empty and say why in no_definition_reason.
     - If a receipt is rejected, fix exactly what it names and submit again. Never reply with a number that was rejected; if you cannot get it accepted, say what could not be verified.
     - In the answer text write every business number in plain digits with no thousands separators or currency symbols (25050.50, not $25,050.50): the receipt check matches digits.
     - Give the number first, then one sentence naming the metric or definition and the file it came from.
@@ -30,7 +30,7 @@ attributes:
   max_tokens: 4000
   deps:
   - context_analyst_corpus
-  - analyst_orders
+  - analyst_support_tickets
   mcp_servers:
   - server_resource_key: slack_chat_mcp
   - server_resource_key: context_analyst_sql_tools
