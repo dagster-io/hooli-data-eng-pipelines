@@ -8,5 +8,6 @@ attributes:
   monitor_failures: true
   update_reaction_on_completion: true
   include_run_link: true
+  error_message_template: "⚠️ I couldn't give a verified answer to this, so I didn't post one. Details: {error}"
   webserver_base_url: https://hooli.dagster.cloud/data-eng-prod
   report_files_dir: /tmp/hooli_slack_reports
