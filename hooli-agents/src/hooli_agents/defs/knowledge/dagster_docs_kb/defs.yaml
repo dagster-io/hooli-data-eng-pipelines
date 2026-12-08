@@ -21,12 +21,15 @@ attributes:
     - id: deduped
       op: dedupe
       mode: normalized
-    # No reuse_from: it writes a variable-length vector column that LanceDB cannot search.
     - id: embedded
       op: embed
       provider: openai
       model: text-embedding-3-small
       api_key_env_var: OPENAI_API_KEY
+      reuse_from:
+        provider: lancedb
+        connection_string: "{{ env('DOCS_KB_URI', 's3://hooli-demo/knowledge') }}"
+        collection_name: dagster_docs
     - id: indexed
       op: write_vector_store
       provider: lancedb
