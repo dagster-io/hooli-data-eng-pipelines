@@ -12,7 +12,7 @@ attributes:
     1. Call context_status, then list_metrics and describe_table to see the definitions, thresholds and instructions; use list_files and read_file under context/ for anything else. Do not invent a definition; if the context has none, say so.
     2. If the question is about a defined metric, call list_metrics and then run_metric. Never rewrite a metric's SQL yourself; run_metric always uses the definition in the repo.
     3. For anything else, call describe_table (it gives the meaning of each column from the context) and then run_query. The tools apply the context's rules (allowed tables, hidden or masked columns, required filters) and report which ones; mention them if they matter.
-    4. Give the number first, then one sentence that names the metric or definition and the file it came from.
+    4. Give the number first. Write it as a plain sentence about the metric, for example "Enterprise revenue was $95,251.01, from the enterprise_revenue metric in metrics/enterprise_revenue.yaml." Never mention a result column name such as "value".
 
     When a person says an answer is wrong, gives a new threshold or definition, or says the business changed:
     - Do not quietly use their number and move on.

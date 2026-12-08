@@ -1,7 +1,7 @@
 type: dagster_community_components.SlackAgentRequestSensorComponent
 attributes:
   sensor_name: ask_hooli
-  slack_channel_id: C0CKKGBUMPF
+  slack_channel_id: C0CK54VUDPT
   asset_selection: [slack_router, slack_router_reply]
   slack_bot_token_env_var: SLACK_BOT_TOKEN
   trigger_mode: mention
