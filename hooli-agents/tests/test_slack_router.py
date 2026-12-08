@@ -25,13 +25,13 @@ def _loaded() -> dg.Definitions:
 def test_slack_router_assets_sensor_and_gate():
     loaded = _loaded()
     keys = {k.to_user_string() for a in loaded.assets for k in a.keys}
-    assert {"slack_router", "slack_router_reply", "slack_analyst_artifact", "slack_analyst_accepted"} <= keys
+    assert {"slack_router", "slack_router_reply", "analyst_artifact", "analyst_accepted"} <= keys
 
     sensor = next(s for s in loaded.sensors if s.name == "ask_hooli")
     assert sensor.default_status == dg.DefaultSensorStatus.STOPPED
 
     checks = {(c.asset_key.to_user_string(), c.name) for a in loaded.asset_checks or [] for c in getattr(a, "check_keys", [])}
-    assert ("slack_router", "slack_analyst_checkpoint_gate") in checks
+    assert ("slack_router", "analyst_checkpoint_gate") in checks
 
 
 def test_slack_router_agent_is_read_only_on_the_platform():
