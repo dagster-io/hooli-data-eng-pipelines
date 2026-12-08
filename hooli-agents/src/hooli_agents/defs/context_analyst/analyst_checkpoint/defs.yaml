@@ -9,29 +9,23 @@ attributes:
   ledger: s3://hooli-demo/answer-receipts
   ledger_options:
     region_name: us-west-2
-  # metric_definitions_source records paths with the context/ prefix, which never matches the
-  # SQL server's definition_from, and context_sql_tool_server reproduction ignores the artifact's
-  # metric. Use the static map and no reproduction until both are fixed.
-  metric_definitions:
-    revenue: metrics/revenue.yaml
-    order_count: metrics/order_count.yaml
-    average_order_value: metrics/average_order_value.yaml
-    enterprise_revenue: metrics/enterprise_revenue.yaml
-    enterprise_orders: metrics/enterprise_orders.yaml
-    monthly_revenue: metrics/monthly_revenue.yaml
-    repeat_customers: metrics/repeat_customers.yaml
-    refund_rate: metrics/refund_rate.yaml
-    active_subscribers: metrics/active_subscribers.yaml
-    subscription_churn_rate: metrics/subscription_churn_rate.yaml
-    cac_by_channel: metrics/cac_by_channel.yaml
-    tickets_per_100_orders: metrics/tickets_per_100_orders.yaml
-    average_csat: metrics/average_csat.yaml
-    units_sold: metrics/units_sold.yaml
+  metric_definitions_source:
+    context_repo: eric-thomas-dagster/context-repo-demo
+    context_ref: hooli-warehouse
+    context_path: context
+    context_github_token_env_var: CONTEXT_GITHUB_TOKEN
   context_sha_source:
     kind: github
     repo: eric-thomas-dagster/context-repo-demo
     ref: hooli-warehouse
     token_env_var: CONTEXT_GITHUB_TOKEN
+  reproduction_source:
+    kind: context_sql_tool_server
+    context_repo: eric-thomas-dagster/context-repo-demo
+    context_ref: hooli-warehouse
+    context_path: context
+    context_github_token_env_var: CONTEXT_GITHUB_TOKEN
+    duckdb_path: /tmp/context_analyst/warehouse.duckdb
   judge_verifiers:
   - name: judge_definition_cited
     criterion: The answer says which metric or definition it used and where it came from.
