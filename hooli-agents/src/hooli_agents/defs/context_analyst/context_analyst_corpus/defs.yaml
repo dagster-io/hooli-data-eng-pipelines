@@ -3,7 +3,7 @@ attributes:
   asset_name: context_analyst_corpus
   group_name: context_analyst
   description: "The business context (definitions, metrics, table notes) read from the context repo's context/ folder. Answer receipts depend on it, so a merged context change marks earlier receipts stale."
-  source_dir: github://eric-thomas-dagster:context-repo-demo@main/context
+  source_dir: github://eric-thomas-dagster:context-repo-demo@hooli-warehouse/context
   file_glob: "**/*.*"
   storage_options_env_vars:
     username: CONTEXT_GITHUB_USER

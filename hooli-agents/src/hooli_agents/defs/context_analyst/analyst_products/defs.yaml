@@ -1,0 +1,34 @@
+type: dagster_community_components.SeedDataAssetComponent
+attributes:
+  asset_name: analyst_products
+  group_name: context_analyst
+  description: Synthetic product catalog (24). Synthetic, deterministic and built only when missing; assets are chained so only one writes the shared DuckDB file at a time.
+  kinds: [duckdb]
+  duckdb_path: /tmp/context_analyst/warehouse.duckdb
+  table_name: products
+  deps: [analyst_customers]
+  rows:
+  - {product_id: P001, product_name: "Platform seat - Starter", category: seats, list_price: 49.0, is_active: true}
+  - {product_id: P002, product_name: "Platform seat - Team", category: seats, list_price: 99.0, is_active: true}
+  - {product_id: P003, product_name: "Platform seat - Business", category: seats, list_price: 199.0, is_active: true}
+  - {product_id: P004, product_name: "Platform seat - Enterprise", category: seats, list_price: 399.0, is_active: true}
+  - {product_id: P005, product_name: "Support - Standard", category: support, list_price: 250.0, is_active: true}
+  - {product_id: P006, product_name: "Support - Premium", category: support, list_price: 900.0, is_active: true}
+  - {product_id: P007, product_name: "Support - 24x7", category: support, list_price: 2400.0, is_active: true}
+  - {product_id: P008, product_name: "Onboarding workshop", category: training, list_price: 1500.0, is_active: true}
+  - {product_id: P009, product_name: "Admin training", category: training, list_price: 800.0, is_active: false}
+  - {product_id: P010, product_name: "Developer bootcamp", category: training, list_price: 2800.0, is_active: true}
+  - {product_id: P011, product_name: "Executive briefing", category: training, list_price: 600.0, is_active: true}
+  - {product_id: P012, product_name: "Extra environment", category: add_ons, list_price: 300.0, is_active: true}
+  - {product_id: P013, product_name: "Audit log export", category: add_ons, list_price: 150.0, is_active: true}
+  - {product_id: P014, product_name: "SSO connector", category: add_ons, list_price: 500.0, is_active: true}
+  - {product_id: P015, product_name: "Data retention - 2 years", category: add_ons, list_price: 700.0, is_active: true}
+  - {product_id: P016, product_name: "Priority queue", category: add_ons, list_price: 450.0, is_active: true}
+  - {product_id: P017, product_name: "Private networking", category: add_ons, list_price: 1800.0, is_active: true}
+  - {product_id: P018, product_name: "Warehouse connector pack", category: integrations, list_price: 350.0, is_active: true}
+  - {product_id: P019, product_name: "CRM connector pack", category: integrations, list_price: 350.0, is_active: true}
+  - {product_id: P020, product_name: "Streaming connector pack", category: integrations, list_price: 650.0, is_active: false}
+  - {product_id: P021, product_name: "Observability bundle", category: integrations, list_price: 420.0, is_active: true}
+  - {product_id: P022, product_name: "Compliance pack", category: integrations, list_price: 1200.0, is_active: true}
+  - {product_id: P023, product_name: "Custom connector build", category: integrations, list_price: 3500.0, is_active: true}
+  - {product_id: P024, product_name: "Migration service", category: integrations, list_price: 4000.0, is_active: true}

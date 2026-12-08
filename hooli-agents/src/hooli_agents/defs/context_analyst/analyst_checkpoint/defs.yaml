@@ -11,15 +11,25 @@ attributes:
     region_name: us-west-2
   metric_definitions:
     revenue: metrics/revenue.yaml
-    enterprise_revenue: metrics/enterprise_revenue.yaml
+    order_count: metrics/order_count.yaml
     average_order_value: metrics/average_order_value.yaml
+    enterprise_revenue: metrics/enterprise_revenue.yaml
+    enterprise_orders: metrics/enterprise_orders.yaml
+    monthly_revenue: metrics/monthly_revenue.yaml
     repeat_customers: metrics/repeat_customers.yaml
+    refund_rate: metrics/refund_rate.yaml
+    active_subscribers: metrics/active_subscribers.yaml
+    subscription_churn_rate: metrics/subscription_churn_rate.yaml
+    cac_by_channel: metrics/cac_by_channel.yaml
+    tickets_per_100_orders: metrics/tickets_per_100_orders.yaml
+    average_csat: metrics/average_csat.yaml
+    units_sold: metrics/units_sold.yaml
   context_sha_source:
     kind: command
     command:
     - sh
     - -c
-    - 'curl -fsS -H "Authorization: Bearer $CONTEXT_GITHUB_TOKEN" -H "Accept: application/vnd.github.sha" https://api.github.com/repos/eric-thomas-dagster/context-repo-demo/commits/main'
+    - 'curl -fsS -H "Authorization: Bearer $CONTEXT_GITHUB_TOKEN" -H "Accept: application/vnd.github.sha" https://api.github.com/repos/eric-thomas-dagster/context-repo-demo/commits/hooli-warehouse'
   judge_verifiers:
   - name: judge_definition_cited
     criterion: The answer says which metric or definition it used and where it came from.

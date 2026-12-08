@@ -68,6 +68,8 @@ def test_context_analyst_assets_gate_and_sensors():
         "context_analyst",
         "context_analyst_corpus",
         "analyst_orders",
+        "analyst_customers",
+        "analyst_support_tickets",
         "analyst_receipt",
         "analyst_accepted",
     } <= keys
@@ -75,3 +77,20 @@ def test_context_analyst_assets_gate_and_sensors():
     graph = loaded.resolve_asset_graph()
     check_keys = {c.name for c in graph.asset_check_keys}
     assert {"analyst_checkpoint_gate", "numbers_reproduce", "judge_claims_supported"} <= check_keys
+
+
+def test_analyst_warehouse_seed_is_one_serial_chain():
+    loaded = defs() if callable(defs) else defs
+    graph = loaded.resolve_asset_graph()
+    chain = [
+        "analyst_customers",
+        "analyst_products",
+        "analyst_marketing_spend",
+        "analyst_orders",
+        "analyst_order_items",
+        "analyst_refunds",
+        "analyst_subscriptions",
+        "analyst_support_tickets",
+    ]
+    for earlier, later in zip(chain, chain[1:]):
+        assert dg.AssetKey(earlier) in graph.get(dg.AssetKey(later)).parent_keys

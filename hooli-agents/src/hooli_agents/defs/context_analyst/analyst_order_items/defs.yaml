@@ -1,0 +1,33 @@
+type: dagster_community_components.SeedDataAssetComponent
+attributes:
+  asset_name: analyst_order_items
+  group_name: context_analyst
+  description: Synthetic order line items (30,000). Synthetic, deterministic and built only when missing; assets are chained so only one writes the shared DuckDB file at a time.
+  kinds: [duckdb]
+  duckdb_path: /tmp/context_analyst/warehouse.duckdb
+  table_name: order_items
+  deps: [analyst_orders]
+  row_count: 30000
+  seed: 51
+  columns:
+  - name: item_id
+    rule: sequence
+  - name: order_id
+    rule: range
+    min: 1
+    max: 20000
+  - name: product_id
+    rule: range
+    min: 1
+    max: 24
+    format: "P{value:03d}"
+  - name: quantity
+    rule: range
+    min: 1
+    max: 5
+  - name: unit_price
+    rule: range
+    min: 5
+    max: 400
+    value_type: float
+    round_digits: 2
