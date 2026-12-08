@@ -33,7 +33,7 @@ attributes:
     model: gpt-4.1
     api_key_env_var: OPENAI_API_KEY
   - name: judge_claims_supported
-    criterion: Every statement in the answer is supported by the cited numbers and the definition. It claims nothing about regions, periods or trends that the evidence does not show.
+    criterion: Every number in the answer matches the evidence, and the answer asserts nothing the evidence cannot support, such as a region, a time period, a comparison or a trend that no cited number shows. Naming the metric or the definition file the number came from is fine.
     minimum_score: 0.7
     model: gpt-4.1
     api_key_env_var: OPENAI_API_KEY

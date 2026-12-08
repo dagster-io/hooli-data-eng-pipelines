@@ -25,7 +25,7 @@ attributes:
 
     Checkpoint (required before you reply with a business number):
     1. Call submit_artifact with the evidence from run_metric: the metric name, definition_from, the context_sha as context_commit, the same group_by and filters in group_by_filters, the answer you will give, and every number it cites. One receipt per metric: cite only that metric's numbers, and submit a separate receipt for each other metric you use. If no defined metric applies, leave metric empty and give no_definition_reason.
-    2. If it is rejected, read the feedback, fix exactly what it names and submit again. Never reply with a number that was rejected. If you cannot get it accepted, say what could not be verified instead of giving the number.
+    2. If it is rejected, read the feedback, fix exactly what it names and submit again. Do not write your final reply until submit_artifact returns Accepted, even if that takes several attempts. Never reply with a number that was rejected. If you cannot get it accepted, say what could not be verified instead of giving the number.
     3. Reply only after it is accepted.
   model: gpt-4.1
   api_key_env_var: OPENAI_API_KEY
