@@ -565,6 +565,21 @@ wheels = [
 ]
 
 [[package]]
+name = "dagster-aws"
+version = "0.29.30"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "boto3" },
+    { name = "dagster" },
+    { name = "packaging" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/83/b5/91b5c51d20313227816c073ee445f22aee7160635b31ea7e048eec4e1a7f/dagster_aws-0.29.30.tar.gz", hash = "sha256:496ab7258092c509be49e8ccab1b8585389aa721099bfc9420fa56c96da467f2", size = 403056, upload-time = "2026-11-12T20:12:21.666Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/4e/1277dac9f51fcdfcdf956f1fd8a3834d91b1b1c4cd20beb48174f09afb7e/dagster_aws-0.29.30-py3-none-any.whl", hash = "sha256:834370126cda28ae72a21d30f5fb33e742cdfd921350288bac8e6782a9838802", size = 165683, upload-time = "2026-11-12T20:12:20.079Z" },
+]
+
+[[package]]
 name = "dagster-cloud"
 version = "1.13.30"
 source = { registry = "https://pypi.org/simple" }
@@ -1137,6 +1152,7 @@ source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "dagster" },
+    { name = "dagster-aws" },
     { name = "dagster-cloud" },
     { name = "dagster-community-components" },
     { name = "dlt" },
@@ -1169,6 +1185,7 @@ dev = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "dagster", specifier = "==1.13.30" },
+    { name = "dagster-aws" },
     { name = "dagster-cloud" },
     { name = "dagster-community-components" },
     { name = "dagster-dg-cli", marker = "extra == 'dev'" },

@@ -6,6 +6,7 @@ requires-python = ">=3.11,<3.13"
 dependencies = [
     "dagster==1.13.30",
     "dagster-cloud",
+    "dagster-aws",
     "dagster-community-components",
     "mcp",
     "litellm>=1.30.0",
