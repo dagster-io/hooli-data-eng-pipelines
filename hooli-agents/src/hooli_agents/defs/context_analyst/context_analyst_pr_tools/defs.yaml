@@ -1,0 +1,21 @@
+type: dagster_community_components.GithubPrToolsComponent
+attributes:
+  resource_key: context_analyst_pr_tools
+  mcp_server_resource_key: context_analyst_pr_mcp
+  repo: eric-thomas-dagster/context-repo-demo
+  token_env_var: CONTEXT_GITHUB_TOKEN
+  base_branch: hooli-warehouse
+  branch_prefix: context/
+  restrict_to_branch_prefix: true
+  protected_paths:
+  - .github/
+  low_risk_paths:
+  - context/
+  - evals/
+  max_files_per_fix: 12
+  allow:
+  - propose_fix
+  - list_files
+  - read_file
+  - get_pull_request
+  ledger_path: /tmp/context_analyst_ledger

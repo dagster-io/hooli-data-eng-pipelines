@@ -12,6 +12,9 @@ ENV UV_PROJECT_ENVIRONMENT=/usr/local
 # Copy from the cache instead of linking since it's a mounted volume
 ENV UV_LINK_MODE=copy
 
+# Skip building a type snapshot of every community component on each definitions load (~7s per run start)
+ENV DAGSTER_COMMUNITY_COMPONENTS_SKIP_LIBRARY_JSON=1
+
 # Install the project's dependencies using the lockfile and settings
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
@@ -23,3 +26,6 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 ADD . /opt/dagster/app
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
+
+# Build the synthetic warehouse into the image: pods do not share /tmp, and the data is deterministic.
+RUN mkdir -p /opt/dagster/warehouse && python scripts/build_warehouse.py && ls -l /opt/dagster/warehouse

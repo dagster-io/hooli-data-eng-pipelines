@@ -1,0 +1,6 @@
+type: dagster_community_components.SlackChatToolsComponent
+attributes:
+  mcp_server_resource_key: slack_chat_mcp
+  slack_bot_token_env_var: SLACK_BOT_TOKEN
+  max_messages: 20
+  report_files_dir: /tmp/hooli_slack_reports

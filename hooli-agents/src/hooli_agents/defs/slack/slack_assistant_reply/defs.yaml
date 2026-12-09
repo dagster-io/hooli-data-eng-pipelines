@@ -1,0 +1,24 @@
+type: dagster_community_components.SlackReplyComponent
+attributes:
+  asset_name: slack_assistant_reply
+  upstream_asset_key: slack_assistant
+  group_name: slack_assistant
+  description: Posts the Slack assistant's answer in the Slack thread that asked, with any chart or file it made, and a short error note if the run fails.
+  slack_bot_token_env_var: SLACK_BOT_TOKEN
+  monitor_failures: true
+  update_reaction_on_completion: true
+  include_run_link: true
+  error_message_template: "⚠️ I couldn't give a verified answer to this, so I didn't post one. Details: {error}"
+  webserver_base_url: https://hooli.dagster.cloud/data-eng-prod
+  report_files_dir: /tmp/hooli_slack_reports
+  watch_reactions: true
+  resolve_rater_email: false
+  receipts_sql_connection:
+    kind: snowflake
+    account_env_var: SNOWFLAKE_ACCOUNT
+    user_env_var: SNOWFLAKE_USER
+    private_key_env_var: SNOWFLAKE_KEY
+    role: TESTDB_WRITER
+    warehouse: TINY_WAREHOUSE
+    database: TESTDB
+  receipts_sql_schema: TESTDB.CONTEXT_RECEIPTS

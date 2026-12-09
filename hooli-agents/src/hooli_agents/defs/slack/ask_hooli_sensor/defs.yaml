@@ -1,0 +1,10 @@
+type: dagster_community_components.SlackAgentRequestSensorComponent
+attributes:
+  sensor_name: ask_hooli
+  slack_channel_id: C0CK54VUDPT
+  asset_selection: [slack_assistant, slack_assistant_reply]
+  slack_bot_token_env_var: SLACK_BOT_TOKEN
+  trigger_mode: mention
+  follow_up_threads: true
+  minimum_interval_seconds: 10
+  default_status: STOPPED

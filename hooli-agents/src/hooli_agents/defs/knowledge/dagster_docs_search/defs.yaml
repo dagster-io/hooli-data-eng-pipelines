@@ -1,0 +1,21 @@
+type: dagster_community_components.HybridKnowledgeSearchServerComponent
+attributes:
+  resource_key: dagster_docs_search
+  mcp_server_resource_key: dagster_docs_search_mcp
+  knowledge_base: dagster_docs_kb
+  vector_store:
+    provider: lancedb
+    connection_string: "{{ env('DOCS_KB_URI', 's3://hooli-demo/knowledge') }}"
+    collection_name: dagster_docs
+    embed_provider: openai
+    embed_model: text-embedding-3-small
+  max_results: 10
+  receipts_sql_connection:
+    kind: snowflake
+    account_env_var: SNOWFLAKE_ACCOUNT
+    user_env_var: SNOWFLAKE_USER
+    private_key_env_var: SNOWFLAKE_KEY
+    role: TESTDB_WRITER
+    warehouse: TINY_WAREHOUSE
+    database: TESTDB
+  receipts_sql_schema: TESTDB.CONTEXT_RECEIPTS

@@ -1,0 +1,7 @@
+type: dagster_community_components.ReportToolsServerComponent
+attributes:
+  mcp_server_resource_key: report_tools_mcp
+  files_dir: /tmp/hooli_slack_reports
+  max_file_bytes: 5000000
+  max_files_per_run: 10
+  file_retention_hours: 24

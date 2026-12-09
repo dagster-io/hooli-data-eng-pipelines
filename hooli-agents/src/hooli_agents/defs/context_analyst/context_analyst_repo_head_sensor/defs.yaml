@@ -1,0 +1,10 @@
+type: dagster_community_components.CommitWatchSensorComponent
+attributes:
+  sensor_name: context_analyst_repo_head_sensor
+  asset_keys: [context_analyst_corpus]
+  github_repo: eric-thomas-dagster/context-repo-demo
+  github_ref: hooli-warehouse
+  github_token_env_var: CONTEXT_GITHUB_TOKEN
+  path_filter: "context/**"
+  minimum_interval_seconds: 60
+  default_status: STOPPED

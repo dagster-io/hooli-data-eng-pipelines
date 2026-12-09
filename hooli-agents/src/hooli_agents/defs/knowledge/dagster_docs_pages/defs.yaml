@@ -1,0 +1,11 @@
+type: dagster_community_components.SitemapCrawlerIngestionComponent
+attributes:
+  asset_name: dagster_docs_pages
+  group_name: knowledge
+  description: The Dagster guides, getting-started pages, tutorial and migration notes, crawled from the public docs sitemap.
+  sitemap_url: https://dagster.io/docs/sitemap.xml
+  include_patterns: "/docs/guides/,/docs/getting-started/,/docs/dagster-basics-tutorial/,/docs/migration/"
+  exclude_patterns: ".pdf,/docs/api/"
+  respect_robots_txt: true
+  request_delay_seconds: 0.2
+  include_preview_metadata: false

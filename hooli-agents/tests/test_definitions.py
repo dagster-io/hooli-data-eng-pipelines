@@ -59,3 +59,33 @@ def test_every_asset_has_a_description():
     graph = loaded.resolve_asset_graph()
     missing = [k.to_user_string() for k in graph.get_all_asset_keys() if not (graph.get(k).description or "").strip()]
     assert missing == []
+
+
+def test_checkpoint_assets_gate_and_sensors():
+    loaded = defs() if callable(defs) else defs
+    keys = {k.to_user_string() for a in loaded.assets for k in a.keys}
+    assert {
+        "context_analyst_corpus",
+        "analyst_artifact",
+        "analyst_accepted",
+    } <= keys
+    assert {"context_analyst_repo_head_sensor", "analyst_checkpoint_sensor"} <= {s.name for s in loaded.sensors}
+    graph = loaded.resolve_asset_graph()
+    check_keys = {c.name for c in graph.asset_check_keys}
+    assert {"analyst_checkpoint_gate", "numbers_reproduce", "judge_claims_supported"} <= check_keys
+
+
+def test_warehouse_is_an_external_database_not_assets():
+    loaded = defs() if callable(defs) else defs
+    keys = {k.to_user_string() for a in loaded.assets for k in a.keys}
+    assert not {k for k in keys if k.startswith("analyst_") and k not in {"analyst_artifact", "analyst_accepted"}}
+
+
+def test_warehouse_specs_match_the_build_order():
+    from pathlib import Path
+
+    specs = {p.stem for p in (Path(__file__).resolve().parent.parent / "warehouse").glob("*.yaml")}
+    assert specs == {
+        "customers", "products", "marketing_spend", "orders",
+        "order_items", "refunds", "subscriptions", "support_tickets",
+    }

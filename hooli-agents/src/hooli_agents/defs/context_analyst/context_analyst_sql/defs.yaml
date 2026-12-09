@@ -1,0 +1,9 @@
+type: dagster_community_components.ContextSqlToolServerComponent
+attributes:
+  resource_key: context_analyst_sql
+  mcp_server_resource_key: context_analyst_sql_tools
+  context_repo: eric-thomas-dagster/context-repo-demo
+  context_ref: hooli-warehouse
+  context_path: context
+  context_github_token_env_var: CONTEXT_GITHUB_TOKEN
+  duckdb_path: /opt/dagster/warehouse/warehouse.duckdb

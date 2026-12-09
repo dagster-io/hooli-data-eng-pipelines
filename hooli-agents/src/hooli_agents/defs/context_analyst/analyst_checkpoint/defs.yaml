@@ -1,0 +1,40 @@
+type: dagster_community_components.CheckpointComponent
+attributes:
+  asset_name: analyst
+  group_name: context_analyst
+  description: Answer artifacts for the Slack assistant. Each business number is re-verified against the live context, and a reply without an accepted receipt fails its check.
+  upstream_asset_key: context_analyst_corpus
+  gated_asset_keys: [slack_assistant]
+  gated_tool_patterns: [run_query, run_metric]
+  ledger: s3://hooli-demo/answer-receipts
+  ledger_options:
+    region_name: us-west-2
+  metric_definitions_source:
+    context_repo: eric-thomas-dagster/context-repo-demo
+    context_ref: hooli-warehouse
+    context_path: context
+    context_github_token_env_var: CONTEXT_GITHUB_TOKEN
+  context_sha_source:
+    kind: github
+    repo: eric-thomas-dagster/context-repo-demo
+    ref: hooli-warehouse
+    token_env_var: CONTEXT_GITHUB_TOKEN
+  reproduction_source:
+    kind: context_sql_tool_server
+    context_repo: eric-thomas-dagster/context-repo-demo
+    context_ref: hooli-warehouse
+    context_path: context
+    context_github_token_env_var: CONTEXT_GITHUB_TOKEN
+    duckdb_path: /opt/dagster/warehouse/warehouse.duckdb
+  judge_verifiers:
+  - name: judge_definition_cited
+    criterion: The answer says which metric or definition it used and where it came from.
+    minimum_score: 0.7
+    model: gpt-4.1
+    api_key_env_var: OPENAI_API_KEY
+  - name: judge_claims_supported
+    criterion: Every number in the answer matches the evidence, and the answer asserts nothing the evidence cannot support, such as a region, a time period, a comparison or a trend that no cited number shows. Naming the metric or the definition file the number came from is fine.
+    minimum_score: 0.7
+    model: gpt-4.1
+    api_key_env_var: OPENAI_API_KEY
+  mcp_server_resource_key: context_analyst_checkpoint_tools
