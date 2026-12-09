@@ -1,4 +1,5 @@
 import os
+import sys
 import time
 
 import dagster as dg
@@ -39,6 +40,10 @@ def startup_probe(context: dg.AssetExecutionContext) -> dg.MaterializeResult:
         "python_start_to_package_import_s": hooli_agents.BOOT_T0 - start if start else None,
         "package_import_to_probe_s": MODULE_T - hooli_agents.BOOT_T0,
         "probe_to_step_s": now - MODULE_T,
+        "library_json_flag": os.environ.get("DAGSTER_COMMUNITY_COMPONENTS_SKIP_LIBRARY_JSON"),
+        "community_modules_imported": sum(1 for m in sys.modules if m.startswith("dagster_community_components")),
+        "modules_imported": len(sys.modules),
+        "python_version": sys.version.split()[0],
         "cpu_count": os.cpu_count(),
         "cgroup_cpu_max": _read("/sys/fs/cgroup/cpu.max"),
         "cgroup_cpu_stat": _read("/sys/fs/cgroup/cpu.stat"),
