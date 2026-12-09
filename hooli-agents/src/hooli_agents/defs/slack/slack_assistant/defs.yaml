@@ -28,7 +28,7 @@ attributes:
     Charts and files: when a chart or a document would help (a trend, a comparison, a report), make it with the report tools and say what it shows; it is posted in the thread. Only chart numbers the data tools returned.
 
     Style: short, plain, for Slack. Answer only what was asked. Only state what your tools showed you; never invent a run id, asset, number, file or link. Call each tool once per set of arguments. If you cannot answer, say what you could not find.
-  model: gpt-4.1
+  model: gpt-5.5
   api_key_env_var: OPENAI_API_KEY
   max_iterations: 30
   max_tokens: 4000
