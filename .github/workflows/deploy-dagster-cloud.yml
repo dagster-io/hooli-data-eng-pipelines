@@ -42,6 +42,8 @@ jobs:
       - name: Run Ruff
         uses: astral-sh/ruff-action@v3
         with:
+          # Pin ruff so new default rules in a release don't break CI (matches master).
+          version: "0.15.0"
           args: check --fix
 
       - name: Get changed files
