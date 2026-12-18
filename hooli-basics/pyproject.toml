@@ -2,21 +2,21 @@
 name = "hooli_basics"
 version = "0.1.0"
 description = "Add your description here"
-requires-python = ">=3.9,<3.13"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-    "dagster",
-    "dagster-duckdb",
+    "dagster==1.13.34",
+    "dagster-duckdb==0.29.34",
     "pandas",
     "beautifulsoup4",
     "html5lib",
     "scikit-learn",
-    "dagster-cloud[insights]",
+    "dagster-cloud[insights]==1.13.34",
 ]
 
 
 [project.optional-dependencies]
 dev = [
-    "dagster-webserver", 
+    "dagster-webserver==1.13.34", 
     "pytest",
 ]
 

@@ -3,16 +3,16 @@ name = "hooli_bi"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.9,<3.13"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-    "dagster",
-    "dagster-cloud",
-    "dagster-powerbi",
+    "dagster==1.13.34",
+    "dagster-cloud==1.13.34",
+    "dagster-powerbi==0.29.34",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "dagster-webserver", 
+    "dagster-webserver==1.13.34", 
     "pytest",
 ]
 

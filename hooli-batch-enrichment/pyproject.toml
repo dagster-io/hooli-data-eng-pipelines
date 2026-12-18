@@ -3,20 +3,20 @@ name = "dagster_batch_enrichment"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.9,<3.13"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-    "dagster-duckdb",
+    "dagster-duckdb==0.29.34",
     "pandas",
     "responses",
-    "dagster-cloud[insights]",
-    "dagster>=1.11.0",
-    "dagster-webserver>=1.11.0",
-    "dagster-dg-cli>=1.11.0",
+    "dagster-cloud[insights]==1.13.34",
+    "dagster==1.13.34",
+    "dagster-webserver==1.13.34",
+    "dagster-dg-cli==1.13.34",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "dagster-webserver", 
+    "dagster-webserver==1.13.34", 
     "pytest",
 ]
 
