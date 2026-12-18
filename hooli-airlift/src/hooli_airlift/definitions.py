@@ -44,17 +44,36 @@ airflow_instance_hooli_02 = AirflowInstance(
     ),
 )
 
+
+def _airflow_dag_asset_spec(
+    *, airflow_instance: AirflowInstance, airflow_instance_name: str, dag_id: str
+) -> dg.AssetSpec:
+    try:
+        return next(
+            iter(
+                load_airflow_dag_asset_specs(
+                    airflow_instance=airflow_instance,
+                    dag_selector_fn=lambda dag: dag.dag_id == dag_id,
+                )
+            )
+        )
+    except (Exception, StopIteration):
+        return dg.AssetSpec(
+            key=[airflow_instance_name, "dag", dag_id],
+            description=f"Airflow DAG `{dag_id}` in `{airflow_instance_name}`",
+            group_name="airflow",
+            kinds={"airflow"},
+        )
+
+
 ####################################################################################################
 #                                         Airflow 02 - ML                                          #
 ####################################################################################################
 
-ml_finance_dag_asset = next(
-    iter(
-        load_airflow_dag_asset_specs(
-            airflow_instance=airflow_instance_hooli_02,
-            dag_selector_fn=lambda dag: dag.dag_id == "ml_finance",
-        )
-    )
+ml_finance_dag_asset = _airflow_dag_asset_spec(
+    airflow_instance=airflow_instance_hooli_02,
+    airflow_instance_name="mwaa_hooli_airflow_02",
+    dag_id="ml_finance",
 )
 
 ml_finance_dag_asset = ml_finance_dag_asset.replace_attributes(
