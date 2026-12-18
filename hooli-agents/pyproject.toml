@@ -4,8 +4,8 @@ version = "0.1.0"
 description = "Engineering agents for Hooli: a bug fixer, a PR reviewer and an improvement advisor"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-    "dagster==1.13.30",
-    "dagster-cloud",
+    "dagster==1.13.34",
+    "dagster-cloud==1.13.34",
     "dagster-community-components",
     "mcp",
     "litellm>=1.30.0",
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["dagster-dg-cli", "dagster-webserver", "pytest"]
+dev = ["dagster-dg-cli==1.13.34", "dagster-webserver==1.13.34", "pytest"]
 
 [build-system]
 requires = ["hatchling"]

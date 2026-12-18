@@ -2,18 +2,18 @@
 name = "hooli_data_ingest"
 version = "0.1.0"
 description = "Add your description here"
-requires-python = ">=3.9,<3.13"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-    "dagster",
-    "dagster-duckdb",
-    "dagster-sling",
-    "dagster-cloud[insights]",
+    "dagster==1.13.34",
+    "dagster-duckdb==0.29.34",
+    "dagster-sling==0.29.34",
+    "dagster-cloud[insights]==1.13.34",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "dagster-webserver>=1.11.0",
-    "dagster-dg-cli>=1.11.0",
+    "dagster-webserver==1.13.34",
+    "dagster-dg-cli==1.13.34",
     "pytest",
 ]
 
@@ -33,7 +33,7 @@ code_location_target_module = "hooli_data_ingest.definitions"
 
 [dependency-groups]
 dev = [
-    "dagster-webserver",
+    "dagster-webserver==1.13.34",
 ]
 
 [project.entry-points]
