@@ -22,9 +22,16 @@ jobs:
   dagster-cloud-deploy:
     runs-on: ubuntu-22.04
     steps:
+      # dagster-cloud-action >= 1.13 ships a pex that needs Python >= 3.11;
+      # ubuntu-22.04 only has 3.10 on PATH.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Pre-run checks
         id: prerun
-        uses: dagster-io/dagster-cloud-action/actions/utils/prerun@v1.12.14
+        uses: dagster-io/dagster-cloud-action/actions/utils/prerun@v1.13.34
 
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,6 +42,8 @@ jobs:
       - name: Run Ruff
         uses: astral-sh/ruff-action@v3
         with:
+          # Pin ruff so new default rules in a release don't break CI (matches master).
+          version: "0.15.0"
           args: check --fix
 
       - name: Get changed files
@@ -91,11 +100,11 @@ jobs:
               fi
               if [ "${{ steps.changed-files.outputs.hooli-interoperability_any_changed}}" == "true" ]; then
                 LOCATIONS="$LOCATIONS --location-name hooli_interoperability"
-                LOCATIONS_WITH_IMAGE="$LOCATIONS_WITH_IMAGE dagster-cloud ci set-build-output --location-name hooli_interoperability --image-tag=$IMAGE_TAG-hooli-interoperability"
+                LOCATIONS_WITH_IMAGE="$LOCATIONS_WITH_IMAGE dagster-cloud ci set-build-output --location-name hooli_interoperability --image-tag=$IMAGE_TAG-hooli-interoperability\n"
               fi
               if [ "${{ steps.changed-files.outputs.hooli-ai_any_changed}}" == "true" ]; then
                 LOCATIONS="$LOCATIONS --location-name hooli_ai"
-                LOCATIONS_WITH_IMAGE="$LOCATIONS_WITH_IMAGE dagster-cloud ci set-build-output --location-name hooli_ai --image-tag=$IMAGE_TAG-hooli-ai"
+                LOCATIONS_WITH_IMAGE="$LOCATIONS_WITH_IMAGE dagster-cloud ci set-build-output --location-name hooli_ai --image-tag=$IMAGE_TAG-hooli-ai\n"
               fi
               echo $LOCATIONS
               echo $LOCATIONS_WITH_IMAGE
@@ -110,21 +119,21 @@ jobs:
 
       - name: Install python dependencies
         run: |
-          uv venv
+          uv venv --python 3.12
           source .venv/bin/activate
           uv pip install dagster-dbt dagster-cloud dbt-core dbt-duckdb "dbt-snowflake<=1.8.4" dagster-dg-cli dagster dagster-snowflake dagster-duckdb pandas --upgrade;
 
       - name: Validate configuration
         id: ci-validate
         if: steps.prerun.outputs.result != 'skip'
-        uses: dagster-io/dagster-cloud-action/actions/utils/dagster-cloud-cli@v1.12.14
+        uses: dagster-io/dagster-cloud-action/actions/utils/dagster-cloud-cli@v1.13.34
         with:
           command: "ci check --project-dir ${{ env.DAGSTER_PROJECT_DIR }} --dagster-cloud-yaml-path ${{ env.DAGSTER_CLOUD_YAML_PATH }}"
 
       - name: Initialize build session
         id: ci-init
         if: steps.prerun.outputs.result != 'skip'
-        uses: dagster-io/dagster-cloud-action/actions/utils/ci-init@v1.12.14
+        uses: dagster-io/dagster-cloud-action/actions/utils/ci-init@v1.13.34
         with:
           project_dir: ${{ env.DAGSTER_PROJECT_DIR }}
           dagster_cloud_yaml_path: ${{ env.DAGSTER_CLOUD_YAML_PATH }}
@@ -241,7 +250,7 @@ jobs:
       - name: Deploy to Dagster Cloud
         id: ci-deploy
         if: steps.prerun.outputs.result != 'skip'
-        uses: dagster-io/dagster-cloud-action/actions/utils/dagster-cloud-cli@v1.12.14
+        uses: dagster-io/dagster-cloud-action/actions/utils/dagster-cloud-cli@v1.13.34
         with:
          command: "ci deploy $LOCATIONS"
 
@@ -249,14 +258,14 @@ jobs:
       - name: Get branch deployment
         id: get-branch-deployment
         if: steps.prerun.outputs.result != 'skip' && github.event_name == 'pull_request'
-        uses: dagster-io/dagster-cloud-action/actions/utils/get_branch_deployment@v1.12.14
+        uses: dagster-io/dagster-cloud-action/actions/utils/get_branch_deployment@v1.13.34
         with:
           organization_id: 'hooli'
 
       # Trigger dbt slim CI job
       - name: Trigger dbt slim CI
         if: steps.prerun.outputs.result != 'skip' && github.event_name == 'pull_request' && steps.changed-files.outputs.hooli-bi_any_changed == 'true'
-        uses: dagster-io/dagster-cloud-action/actions/utils/run@v1.12.14
+        uses: dagster-io/dagster-cloud-action/actions/utils/run@v1.13.34
         with:
           location_name: data-eng-pipeline
           deployment: ${{ steps.get-branch-deployment.outputs.deployment }}
@@ -267,13 +276,13 @@ jobs:
       - name: Update PR comment for branch deployments
         id: ci-notify
         if: steps.prerun.outputs.result != 'skip' && always()
-        uses: dagster-io/dagster-cloud-action/actions/utils/dagster-cloud-cli@v1.12.14
+        uses: dagster-io/dagster-cloud-action/actions/utils/dagster-cloud-cli@v1.13.34
         with:
           command: "ci notify --project-dir=${{ env.DAGSTER_PROJECT_DIR }}"
 
       - name: Generate summary
         id: ci-summary
         if: steps.prerun.outputs.result != 'skip' && always()
-        uses: dagster-io/dagster-cloud-action/actions/utils/dagster-cloud-cli@v1.12.14
+        uses: dagster-io/dagster-cloud-action/actions/utils/dagster-cloud-cli@v1.13.34
         with:
           command: "ci status --output-format=markdown >> $GITHUB_STEP_SUMMARY"

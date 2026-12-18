@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from typing import Any, Literal, Mapping, Optional, Union
 
 import dagster as dg
-from dagster._core.definitions.freshness import InternalFreshnessPolicy
+from dagster import FreshnessPolicy
 from dagster_cloud.dagster_insights import dbt_with_snowflake_insights
 from dagster_dbt import (
     DagsterDbtTranslator,
@@ -179,7 +179,7 @@ class HooliDbtComponent(dg.Component, dg.Resolvable, dg.Model):
                 backfill_policy = dg.BackfillPolicy.single_run()
                 partitions_def = weekly_partitions
                 asset_name = f"{name}_dbt_assets"
-                policies[asset_name] = InternalFreshnessPolicy.time_window(
+                policies[asset_name] = FreshnessPolicy.time_window(
                     fail_window=timedelta(days=7),
                     warn_window=timedelta(days=2),
                 )
@@ -188,13 +188,13 @@ class HooliDbtComponent(dg.Component, dg.Resolvable, dg.Model):
                 backfill_policy = dg.BackfillPolicy.single_run()
                 partitions_def = daily_partitions
                 asset_name = f"{name}_dbt_assets"
-                policies[asset_name] = InternalFreshnessPolicy.time_window(
+                policies[asset_name] = FreshnessPolicy.time_window(
                     fail_window=timedelta(hours=24),
                     warn_window=timedelta(hours=12),
                 )
             # regular dbt assets without partitioning
             asset_name = f"{name}_dbt_assets"
-            policies[asset_name] = InternalFreshnessPolicy.time_window(
+            policies[asset_name] = FreshnessPolicy.time_window(
                 fail_window=timedelta(days=7),
                 warn_window=timedelta(days=3),
             )

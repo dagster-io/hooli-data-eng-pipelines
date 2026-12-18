@@ -14,14 +14,14 @@ from dagster import (
     graph_asset,
     op,
 )
-from dagster._core.definitions.freshness import InternalFreshnessPolicy
+from dagster import FreshnessPolicy
 from pydantic import Field
 
 from hooli_data_eng.defs.batch_enrichment.api import EnrichmentAPI
 from hooli_data_eng.defs.batch_enrichment.warehouse import MyWarehouse
 
 # Define a freshness policy for every hour Pacific Time
-cron_policy = InternalFreshnessPolicy.cron(
+cron_policy = FreshnessPolicy.cron(
     deadline_cron="0 * * * *",
     lower_bound_delta=timedelta(hours=1),
     timezone="America/Los_Angeles",
