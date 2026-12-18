@@ -2,13 +2,13 @@ from datetime import timedelta
 
 import dagster as dg
 import pandas as pd
-from dagster._core.definitions.freshness import InternalFreshnessPolicy
+from dagster import FreshnessPolicy
 
 from hooli_data_eng.defs.custom_ingest.resources import RawDataAPI
 from hooli_data_eng.utils.kind_helpers import get_kind
 
 # Define a freshness policy before 8:30PM Pacific Time
-cron_policy = InternalFreshnessPolicy.cron(
+cron_policy = FreshnessPolicy.cron(
     deadline_cron="30 20 * * *",
     lower_bound_delta=timedelta(hours=23),
     timezone="America/Los_Angeles",
