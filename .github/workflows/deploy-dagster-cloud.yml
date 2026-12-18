@@ -25,6 +25,13 @@ jobs:
   dagster-cloud-deploy:
     runs-on: ubuntu-22.04
     steps:
+      # dagster-cloud-action >= 1.13 ships a pex that needs Python >= 3.11;
+      # ubuntu-22.04 only has 3.10 on PATH.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Pre-run checks
         id: prerun
         uses: dagster-io/dagster-cloud-action/actions/utils/prerun@v1.13.34
@@ -125,7 +132,7 @@ jobs:
 
       - name: Install python dependencies
         run: |
-          uv venv
+          uv venv --python 3.12
           source .venv/bin/activate
           uv pip install dagster-dbt dagster-cloud dagster-dg-cli dbt-core dbt-duckdb "dbt-snowflake<=1.8.4" --upgrade;
 
