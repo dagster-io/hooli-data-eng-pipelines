@@ -3,7 +3,7 @@ name = "hooli_ai"
 version = "0.1.0"
 description = "RAG example"
 readme = "README.md"
-requires-python = ">=3.9,<3.13"
+requires-python = ">=3.11,<3.13"
 dependencies = [
     "langchain",
     "langchain-core",
@@ -13,11 +13,11 @@ dependencies = [
     "langchain-openai",
     "langchain-chroma",
     "langchain-text-splitters",
-    "dagster",
-    "dagster-webserver",
-    "dagster-openai",
-    "dagster_duckdb",
-    "dagster-cloud",
+    "dagster==1.13.34",
+    "dagster-webserver==1.13.34",
+    "dagster-openai==0.29.34",
+    "dagster_duckdb==0.29.34",
+    "dagster-cloud==1.13.34",
     "chromadb",
     "tokenizers",
     "tenacity",
