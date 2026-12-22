@@ -2,27 +2,27 @@
 name = "hooli_data_eng"
 version = "0.1.0"
 description = "Add your description here"
-requires-python = ">=3.9,<3.13"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-      "dagster>=1.11.0",
-      "dagster-dbt",
+      "dagster==1.13.34",
+      "dagster-dbt==0.29.34",
       "pandas",
       "numpy",
       "scipy",
       "dbt-core",
       "dbt-duckdb",
       "dbt-snowflake",
-      "dagster-duckdb",
-      "dagster-aws",
-      "dagster-duckdb-pandas",
-      "dagster-snowflake",
-      "dagster-snowflake-pandas",
-      "dagster-cloud[insights]",
-      "dagster-powerbi",
-      "dagster-pyspark",
-      "dagster-databricks",
-      "dagster-k8s",
-      "dagstermill",
+      "dagster-duckdb==0.29.34",
+      "dagster-aws==0.29.34",
+      "dagster-duckdb-pandas==0.29.34",
+      "dagster-snowflake==0.29.34",
+      "dagster-snowflake-pandas==0.29.34",
+      "dagster-cloud[insights]==1.13.34",
+      "dagster-powerbi==0.29.34",
+      "dagster-pyspark==0.29.34",
+      "dagster-databricks==0.29.34",
+      "dagster-k8s==0.29.34",
+      "dagstermill==0.29.34",
       "gql",
       "plotnine",
       "responses",
@@ -30,20 +30,20 @@ dependencies = [
       "requests-toolbelt",
       "html5lib",
       "scikit-learn",
-      "dagster-dg-cli",
-      "dagster-sling>=0.26.20",
+      "dagster-dg-cli==1.13.34",
+      "dagster-sling==0.29.34",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "dagster-webserver",
+    "dagster-webserver==1.13.34",
     "pytest",
     "ruff",
 ]
 
-sling = ["dagster-sling"]
+sling = ["dagster-sling==0.29.34"]
 
-powerbi = ["dagster-powerbi"]
+powerbi = ["dagster-powerbi==0.29.34"]
 
 
 
@@ -68,7 +68,7 @@ uv_managed = true
 
 [dependency-groups]
 dev = [
-    "dagster-webserver",
+    "dagster-webserver==1.13.34",
 ]
 
 [build-system]

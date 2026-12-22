@@ -4,12 +4,12 @@ from typing import Tuple
 import dagster as dg
 import numpy as np
 import pandas as pd
-from dagster._core.definitions.freshness import InternalFreshnessPolicy
+from dagster import FreshnessPolicy
 from dagster_cloud.anomaly_detection import build_anomaly_detection_freshness_checks
 
 from hooli_data_eng.utils.kind_helpers import get_kind
 
-policy = InternalFreshnessPolicy.time_window(fail_window=timedelta(hours=24))
+policy = FreshnessPolicy.time_window(fail_window=timedelta(hours=24))
 
 # dynamically determine storage_kind based on environment
 storage_kind = get_kind()
