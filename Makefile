@@ -22,9 +22,6 @@ dependencies:
 
 update_packages:
 	uv lock --upgrade --directory hooli-data-eng;
-	uv lock --upgrade --directory hooli-basics;
-	uv lock --upgrade --directory hooli-data-ingest;
-	uv lock --upgrade --directory hooli-interoperability;
 
 ruff:
 	-ruff check --fix .

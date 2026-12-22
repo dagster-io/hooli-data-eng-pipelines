@@ -18,7 +18,6 @@ dependencies = [
       "dagster-snowflake==0.29.34",
       "dagster-snowflake-pandas==0.29.34",
       "dagster-cloud[insights]==1.13.34",
-      "dagster-powerbi==0.29.34",
       "dagster-pyspark==0.29.34",
       "dagster-databricks==0.29.34",
       "dagster-k8s==0.29.34",
@@ -43,7 +42,6 @@ dev = [
 
 sling = ["dagster-sling==0.29.34"]
 
-powerbi = ["dagster-powerbi==0.29.34"]
 
 
 

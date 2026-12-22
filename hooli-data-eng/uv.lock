@@ -773,18 +773,6 @@ wheels = [
 ]
 
 [[package]]
-name = "dagster-powerbi"
-version = "0.29.34"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "dagster" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/62/ff/2b077f5f284650218cade88a09f9e1b71b2c5a0b7a7637a76a7e1d038ca1/dagster_powerbi-0.29.34.tar.gz", hash = "sha256:5766cea5cd27a481e6870c349965835681c77a53f85407afaece64512a364ae6", size = 185013 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/6f/72/90351913a9266df97d5d07d649366b4f5bf9255d707c5987efd9532c1335/dagster_powerbi-0.29.34-py3-none-any.whl", hash = "sha256:a6fe22bbb046407ef0d5e2526cea5f0e8c4d1c2e394ca89b4c0f0719d8513c4d", size = 17911 },
-]
-
-[[package]]
 name = "dagster-pyspark"
 version = "0.29.34"
 source = { registry = "https://pypi.org/simple" }
@@ -1498,7 +1486,6 @@ dependencies = [
     { name = "dagster-duckdb" },
     { name = "dagster-duckdb-pandas" },
     { name = "dagster-k8s" },
-    { name = "dagster-powerbi" },
     { name = "dagster-pyspark" },
     { name = "dagster-sling" },
     { name = "dagster-snowflake" },
@@ -1525,9 +1512,6 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
-powerbi = [
-    { name = "dagster-powerbi" },
-]
 sling = [
     { name = "dagster-sling" },
 ]
@@ -1548,8 +1532,6 @@ requires-dist = [
     { name = "dagster-duckdb", specifier = "==0.29.34" },
     { name = "dagster-duckdb-pandas", specifier = "==0.29.34" },
     { name = "dagster-k8s", specifier = "==0.29.34" },
-    { name = "dagster-powerbi", specifier = "==0.29.34" },
-    { name = "dagster-powerbi", marker = "extra == 'powerbi'", specifier = "==0.29.34" },
     { name = "dagster-pyspark", specifier = "==0.29.34" },
     { name = "dagster-sling", specifier = "==0.29.34" },
     { name = "dagster-sling", marker = "extra == 'sling'", specifier = "==0.29.34" },
@@ -1573,7 +1555,7 @@ requires-dist = [
     { name = "scikit-learn" },
     { name = "scipy" },
 ]
-provides-extras = ["dev", "sling", "powerbi"]
+provides-extras = ["dev", "sling"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "dagster-webserver", specifier = "==1.13.34" }]
